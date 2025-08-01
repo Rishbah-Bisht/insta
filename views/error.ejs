@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Something Went Wrong</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Basic Reset and Font Styling */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F9FAFB; /* Equivalent to bg-gray-50 */
+            margin: 0;
+        }
+
+        /* Dark Mode Styles */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background-color: #18181b; /* Equivalent to dark:bg-zinc-900 */
+            }
+            .content-box {
+                background-color: #27272a; /* Equivalent to dark:bg-zinc-800 */
+                border-color: #3f3f46;   /* Equivalent to dark:border-zinc-700 */
+            }
+            .error-title {
+                color: #f4f4f5; /* Equivalent to dark:text-zinc-100 */
+            }
+            .error-description {
+                color: #a1a1aa; /* Equivalent to dark:text-zinc-400 */
+            }
+            .error-icon {
+                color: #52525b; /* Equivalent to dark:text-zinc-600 */
+            }
+            .button-secondary {
+                color: #7dd3fc; /* Equivalent to dark:text-sky-400 */
+            }
+            .button-secondary:hover {
+                background-color: #3f3f46; /* Equivalent to dark:hover:bg-zinc-700 */
+            }
+        }
+
+        /* Main container to center the content */
+        .main-container {
+            background: linear-gradient(180deg, #0d1a2d 0%, #0f2c2f 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 1rem; /* 16px */
+        }
+        
+        /* Content box with border and shadow */
+        .content-box {
+            width: 100%;
+            max-width: 28rem; /* 448px, equivalent to max-w-md */
+            padding: 2rem; /* 32px */
+            text-align: center;
+              background: linear-gradient(180deg, #0d1a2d 0%, #0f2c2f 100%);
+            border: 1px solid #e5e7eb76; /* Equivalent to border-gray-200 */
+            border-radius: 0.5rem; /* 8px */
+            box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); /* Equivalent to shadow-sm */
+        }
+        
+        .content-box > *:not(:last-child) {
+            margin-bottom: 1.5rem; /* space-y-6 */
+        }
+
+        /* Error Icon */
+        .icon-container {
+            display: flex;
+            justify-content: center;
+        }
+        .error-icon {
+            width: 4rem; /* 64px */
+            height: 4rem; /* 64px */
+            color: #bdbfc1bc; /* Equivalent to text-gray-300 */
+        }
+        
+        /* Typography */
+        .error-title {
+            font-size: 1.5rem; /* 24px */
+            line-height: 2rem; /* 32px */
+            font-weight: 700;
+            color: #d2d3d4; /* Equivalent to text-gray-800 */
+        }
+        .error-description {
+            color: #797b7f; /* Equivalent to text-gray-600 */
+        }
+        
+        /* Action Buttons Container */
+        .button-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem; /* space-y-4 */
+            padding-top: 1rem;
+        }
+        
+        /* General Button Styling */
+        .button {
+            display: inline-block;
+            width: 100%;
+            padding: 0.625rem 1.5rem; /* 10px 24px */
+            font-weight: 600;
+            border-radius: 0.5rem; /* 8px */
+            text-decoration: none;
+            transition: background-color 0.3s, color 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .button-primary {
+            color: #ffffff;
+            background-color: #6366f1 /* Equivalent to bg-sky-500 */
+        }
+        .button-primary:hover {
+            background-color: #0284c7; /* Equivalent to hover:bg-sky-600 */
+        }
+
+        .button-secondary {
+            color: #0ea5e9; /* Equivalent to text-sky-500 */
+            background-color: transparent;
+        }
+      
+
+        /* Responsive styles for small screens and up (sm breakpoint: 640px) */
+        @media (min-width: 640px) {
+            .button-container {
+                flex-direction: row;
+                gap: 1rem; /* space-x-4 */
+            }
+            .button {
+                width: auto;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <main class="main-container">
+        
+        <div class="content-box">
+            
+            <div class="icon-container">
+                <svg class="error-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+                </svg>
+            </div>
+            
+            <h1 class="error-title">
+                Sorry,Something went wrong
+            </h1>
+            
+            <p class="error-description">
+                The link you followed may be broken, or the page may have been removed. 
+            </p>
+            
+            <div class="button-container">
+                <button onclick="window.history.back()" class="button button-primary">
+                    Go Back
+                </button>
+                <a href="/instagram" class="button button-secondary">
+                    Go to Instagram
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>
