@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Write a Review</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4285F4;
+            --background-color: #f8f9fa;
+            --card-background: #ffffff;
+            --text-color: #202124;
+            --label-color: #5f6368;
+            --border-color: #dadce0;
+            --star-color: #fbbc05;
+            --star-inactive-color: #e0e0e0;
+        }
+
+
+        .image {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+            display: block;
+            margin: 0 auto 0.5rem auto;
+        }
+
+
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 2rem 1rem;
+        }
+
+        .review-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .review-card {
+            background-color: var(--card-background);
+            padding: 2rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 1.5rem;
+        }
+
+        #instagram-btn {
+            background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af, #515bd4);
+            /* Instagram blue-purple */
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        #instagram-btn:hover {
+            background-color: #833ab4;
+            /* Instagram gradient purple */
+        }
+
+        #instagram-btn a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-family: Arial, sans-serif;
+            display: inline-block;
+        }
+
+        #instagram-btn a:hover {
+            text-decoration: underline;
+        }
+
+        .card-header {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .form-group .label-hint {
+            font-size: 0.8rem;
+            color: var(--label-color);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .form-control,
+        .form-select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .char-counter {
+            font-size: 0.8rem;
+            color: var(--label-color);
+            text-align: right;
+            margin-top: 0.25rem;
+        }
+
+        .gender-options {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .star-rating {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+            gap: 0.25rem;
+        }
+
+        .star-rating input[type="radio"] {
+            display: none;
+        }
+
+        .star-rating label {
+            font-size: 2rem;
+            color: var(--star-inactive-color);
+            cursor: pointer;
+        }
+
+        .star-rating label:hover,
+        .star-rating label:hover~label,
+        .star-rating input[type="radio"]:checked~label {
+            color: var(--star-color);
+        }
+
+        .upload-area {
+            border: 2px dashed var(--border-color);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary-color);
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--primary-color);
+            color: white;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 0rem 0.5rem;
+            }
+
+            .review-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="review-container">
+
+        <img src="/photos/Gemini_Generated_Image_gyk6rwgyk6rwgyk6.png" class="image">
+
+
+
+        <form action="/submit" method="POST" enctype="multipart/form-data">
+
+            <div class="review-card">
+                <h2 class="card-header">Personal Details</h2>
+                <div class="form-group">
+                    <label for="fullName">Full Name*</label>
+                    <input type="text" id="fullName" name="fullName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="mobileNumber">Mobile Number*</label>
+                    <input type="tel" id="mobileNumber" name="mobileNumber" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email*</label>
+                    <input type="email" id="email" name="email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Gender</label>
+                    <div class="gender-options">
+                        <label><input type="radio" name="gender" value="Male"> Male</label>
+                        <label><input type="radio" name="gender" value="Female"> Female</label>
+                        <label><input type="radio" name="gender" value="Other"> Other</label>
+                    </div>
+                </div>
+
+                <button id="instagram-btn">
+                    <a href="/" id="instagram-link">Connect with Instagram.</a>
+                </button>
+
+            </div>
+
+            <div class="review-card">
+                <h2 class="card-header">College Details</h2>
+                <div class="form-group">
+                    <label for="collegeName">Select College Name*</label>
+                    <input type="text" id="collegeName" name="collegeName" class="form-control" value="" required>
+                </div>
+                <div class="form-group">
+                    <label for="courseName">Select Course Name*</label>
+                    <input type="text" id="courseName" name="courseName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="enrollmentYear">Select Enrollment Year*</label>
+                    <input type="number" id="enrollmentYear" name="enrollmentYear" class="form-control"
+                        placeholder="e.g., 2022" required>
+                </div>
+                <div class="form-group">
+                    <label for="reservation">Have You availed Any Reservation Quota?</label>
+                    <input type="text" id="reservation" name="reservation" class="form-control"
+                        placeholder="If Yes Choose, for No Skip">
+                </div>
+            </div>
+
+            <div class="review-card">
+                <h2 class="card-header">Classroom & Academic Background</h2>
+                <div class="form-group">
+                    <label for="board12th">Provide the name of your board in class 12th exam?*</label>
+                    <input type="text" id="board12th" name="board12th" class="form-control" placeholder="e.g., CBSE"
+                        required>
+                </div>
+                <div class="form-group">
+                    <label for="percentage12th">The percentage you scored in class 12th exam?*</label>
+                    <input type="number" step="0.01" id="percentage12th" name="percentage12th" class="form-control"
+                        required>
+                </div>
+                <div class="form-group">
+                    <label for="gradCourse">Graduation Course Name</label>
+                    <input type="text" id="gradCourse" name="gradCourse" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="gradPercentage">The percentage you scored in graduation exam?</label>
+                    <input type="number" step="0.01" id="gradPercentage" name="gradPercentage" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="degreeType">Type of Degree (Choose How You've Taken this Course)*</label>
+                    <input type="text" id="degreeType" name="degreeType" class="form-control"
+                        placeholder="e.g., Full-Time, Part-Time" required>
+                </div>
+                <div class="form-group">
+                    <label for="classSize">No. of Students in the Class*</label>
+                    <input type="number" id="classSize" name="classSize" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="tuitionFees">Mention the total tuition fees of your program?*</label>
+                    <input type="text" id="tuitionFees" name="tuitionFees" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="feeStructure">Tell us the detailed fee structure (yearly) and scholarship details (if
+                        any).*</label>
+                    <textarea id="feeStructure" name="feeStructure" class="form-control" minlength="200"
+                        required></textarea>
+                    <div class="char-counter">0/1000 (Min. 20 chars)</div>
+                </div>
+                <div class="form-group">
+                    <label>How do you rate your course over affordability?*</label>
+                    <div class="star-rating">
+                        <input type="radio" id="affordability-5" name="affordability" value="5" required /><label
+                            for="affordability-5">★</label>
+                        <input type="radio" id="affordability-4" name="affordability" value="4" /><label
+                            for="affordability-4">★</label>
+                        <input type="radio" id="affordability-3" name="affordability" value="3" /><label
+                            for="affordability-3">★</label>
+                        <input type="radio" id="affordability-2" name="affordability" value="2" /><label
+                            for="affordability-2">★</label>
+                        <input type="radio" id="affordability-1" name="affordability" value="1" /><label
+                            for="affordability-1">★</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="admissionFactors">What were the factors that made you choose this College?*</label>
+                    <textarea id="admissionFactors" name="admissionFactors" class="form-control" minlength="200"
+                        required></textarea>
+                    <div class="char-counter">0/1000 (Min. 20 chars)</div>
+                </div>
+                <div class="form-group">
+                    <label>How do you rate your college on overall experience?*</label>
+                    <div class="star-rating">
+                        <input type="radio" id="overall-5" name="overall" value="5" required /><label
+                            for="overall-5">★</label>
+                        <input type="radio" id="overall-4" name="overall" value="4" /><label for="overall-4">★</label>
+                        <input type="radio" id="overall-3" name="overall" value="3" /><label for="overall-3">★</label>
+                        <input type="radio" id="overall-2" name="overall" value="2" /><label for="overall-2">★</label>
+                        <input type="radio" id="overall-1" name="overall" value="1" /><label for="overall-1">★</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="review-card">
+                <h2 class="card-header">Placement & Internships</h2>
+                <div class="form-group">
+                    <label for="placementDetails">How are the placements & job opportunities?*</label>
+                    <textarea id="placementDetails" name="placementDetails" class="form-control" minlength="200"
+                        required></textarea>
+                    <div class="char-counter">0/1000 (Min. 20 chars)</div>
+                </div>
+                <div class="form-group">
+                    <label for="avgSalary">What is the average salary package per year after the completion of your
+                        degree program?</label>
+                    <input type="text" id="avgSalary" name="avgSalary" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="internshipDetails">Have You opted for any internship, Give details of the internship
+                        opportunities available with your college.</label>
+                    <textarea id="internshipDetails" name="internshipDetails" class="form-control"
+                        minlength="200"></textarea>
+                    <div class="char-counter">0/1000 (Min. 20 chars)</div>
+                </div>
+                <div class="form-group">
+                    <label>How do you rate your Placement?*</label>
+                    <div class="star-rating">
+                        <input type="radio" id="placement-5" name="placement" value="5" required /><label
+                            for="placement-5">★</label>
+                        <input type="radio" id="placement-4" name="placement" value="4" /><label
+                            for="placement-4">★</label>
+                        <input type="radio" id="placement-3" name="placement" value="3" /><label
+                            for="placement-3">★</label>
+                        <input type="radio" id="placement-2" name="placement" value="2" /><label
+                            for="placement-2">★</label>
+                        <input type="radio" id="placement-1" name="placement" value="1" /><label
+                            for="placement-1">★</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>How do you rate your Internship Experience?*</label>
+                    <div class="star-rating">
+                        <input type="radio" id="internship-5" name="internship" value="5" required /><label
+                            for="internship-5">★</label>
+                        <input type="radio" id="internship-4" name="internship" value="4" /><label
+                            for="internship-4">★</label>
+                        <input type="radio" id="internship-3" name="internship" value="3" /><label
+                            for="internship-3">★</label>
+                        <input type="radio" id="internship-2" name="internship" value="2" /><label
+                            for="internship-2">★</label>
+                        <input type="radio" id="internship-1" name="internship" value="1" /><label
+                            for="internship-1">★</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="review-card">
+                <h2 class="card-header">Final Thoughts</h2>
+                <div class="form-group">
+                    <label>Mention what do you like about the college, infrastructure, faculty, campus life, etc. (Min.
+                        2)</label>
+                    <textarea name="likes1" class="form-control" minlength="40" style="margin-bottom: 1rem;"></textarea>
+                    <textarea name="likes2" class="form-control" minlength="40"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Mention what do you dislike about the college, infrastructure, faculty, campus life, etc.
+                        (Min. 2)</label>
+                    <textarea name="dislikes1" class="form-control" minlength="40"
+                        style="margin-bottom: 1rem;"></textarea>
+                    <textarea name="dislikes2" class="form-control" minlength="40"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="reviewHeading">Give a Nice Heading for your Review*</label>
+                    <input type="text" id="reviewHeading" name="reviewHeading" class="form-control" required>
+                </div>
+            </div>
+
+            <div class="review-card">
+                <h2 class="card-header">Uploads & Links</h2>
+
+                <div class="form-group">
+
+                </div>
+                <div class="form-group">
+                    <label for="upiId">Enter your UPI Id*</label>
+                    <input type="text" id="upiId" name="upiId" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="linkedin">Enter your Linkedin profile</label>
+                    <input type="url" id="linkedin" name="linkedin" class="form-control">
+                </div>
+
+            </div>
+
+            <button type="submit" class="submit-btn">Submit Review</button>
+        </form>
+    </div>
+
+    <script>
+        // Script to handle character counters
+        document.querySelectorAll('textarea[minlength]').forEach(textarea => {
+            const counter = textarea.nextElementSibling;
+            textarea.addEventListener('input', () => {
+                const currentLength = textarea.value.length;
+                const minLength = textarea.getAttribute('minlength');
+                counter.textContent = `${currentLength}/1000 (Min. ${minLength} chars)`;
+            });
+        });
+
+        // Script for drag and drop upload area
+        const uploadArea = document.querySelector('.upload-area');
+        const fileInput = document.getElementById('documentUpload');
+        uploadArea.addEventListener('click', () => fileInput.click());
+    </script>
+
+</body>
+
+</html>

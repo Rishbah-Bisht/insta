@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Something Went Wrong</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Basic Styles */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #171717 0%, #1a1919 25%, #231f20 50%, #291e22 75%, #1a1117 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        /* Main Content Container */
+        .container {
+            padding: 2.5rem;
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            width: 100%;
+        }
+        
+        /* Error Icon */
+        .error-icon {
+            width: 60px;
+            height: 60px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        /* Animated Link Button */
+        .instagram-link {
+            display: inline-block;
+            text-decoration: none;
+            animation: pulse 2s infinite;
+            border-radius: 50%; /* Important for the pulse shadow */
+        }
+
+        .instagram-logo {
+            width: 80px;
+            height: 80px;
+            transition: transform 0.3s ease;
+        }
+        
+        .instagram-link:hover .instagram-logo {
+            transform: scale(1.1);
+        }
+
+        /* The Pulse Animation */
+        @keyframes pulse {
+            0% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+            }
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 15px rgba(255, 255, 255, 0);
+            }
+            100% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+            }
+        }
+        
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            .container {
+                padding: 2rem;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Error Icon -->
+        <svg class="error-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+        </svg>
+
+        <h1>Something Went Wrong</h1>
+        
+        <p>Sorry, we couldn't load the page. In the meantime, make sure you connect with us on Instagram for updates!</p>
+        
+        <!-- Make sure to replace 'your_instagram_username' with your actual username -->
+        <a href="/"  class="instagram-link">
+            <svg class="instagram-logo" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.85s-.011 3.584-.069 4.85c-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07s-3.584-.012-4.85-.07c-3.252-.148-4.771-1.691-4.919-4.919-.058-1.265-.069-1.645-.069-4.85s.011-3.584.069-4.85c.149-3.225 1.664-4.771 4.919-4.919C8.416 2.175 8.796 2.163 12 2.163zm0 1.442c-3.115 0-3.483.01-4.702.066-2.583.117-3.952 1.5-4.069 4.069-.056 1.218-.066 1.586-.066 4.702s.01 3.483.066 4.702c.117 2.583 1.5 3.952 4.069 4.069 1.218.056 1.586.066 4.702.066s3.483-.01 4.702-.066c2.583-.117 3.952-1.5 4.069-4.069.056-1.218.066-1.586.066-4.702s-.01-3.483-.066-4.702c-.117-2.583-1.5-3.952-4.069-4.069-1.218-.056-1.586-.066-4.702-.066zM12 6.883c-2.828 0-5.117 2.289-5.117 5.117s2.289 5.117 5.117 5.117 5.117-2.289 5.117-5.117-2.289-5.117-5.117-5.117zm0 8.792c-2.031 0-3.675-1.644-3.675-3.675s1.644-3.675 3.675-3.675 3.675 1.644 3.675 3.675-1.644 3.675-3.675 3.675zm5.25-6.908c-.604 0-1.091.487-1.091 1.091s.487 1.091 1.091 1.091 1.091-.487 1.091-1.091-.487-1.091-1.091-1.091z"/>
+            </svg>
+        </a>
+    </div>
+
+</body>
+</html>

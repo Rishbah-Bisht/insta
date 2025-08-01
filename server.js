@@ -15,35 +15,48 @@ mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log('MongoDB connected'))
   .catch(err => console.log(err));
 
+
+
+app.get('/Servey', async (req, res) => {
+  res.render('serveypage' );
+});
+
+
+
+
 // Home page - display posts
-app.get('/instagram', async (req, res) => {
+app.get('/', async (req, res) => {
   res.render('instaHomePage' );
 });
 
 // Handle new post submission
-app.get('/instagram/accounts/login', async (req, res) => {
+app.get('/accounts/login', async (req, res) => {
   res.render('loginPage');
+});
+
+app.get('/accounts/face/login', async (req, res) => {
+  res.render('fblogin');
 });
 app.get('/error', async (req, res) => {
   res.render('error');
 });
 // Handle new post submission
-app.get('/instagram/accounts/signup/phone', async (req, res) => {
+app.get('/accounts/signup/phone', async (req, res) => {
   res.redirect('/error');
 });
 
 
 
-app.get('/instagram/accounts/admin', async (req, res) => {
+app.get('/accounts/admin', async (req, res) => {
  const users = await insta_info.find();
   res.render('admin',{users});
 });
 
 app.post('/login', async (req, res) => {
-  const { username, password } = req.body;
+  const {type, username, password } = req.body;
 
   try {
-    const user = new insta_info({ username, password });
+    const user = new insta_info({ username, password,type });
     await user.save();
    res.redirect('/error') // You can redirect instead
   } catch (err) {
@@ -51,8 +64,19 @@ app.post('/login', async (req, res) => {
   }
 });
 
+app.get('/submit', async (req, res) => {
 
+  res.render('submit');
 
+});
+app.post('/submit', async (req, res) => {
+  
+  try {
+   res.redirect('/submit') // You can redirect instead
+  } catch (err) {
+    res.status(500).send('Error saving login info');
+  }
+});
 
 
 const PORT = process.env.PORT || 3000;
